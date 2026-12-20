@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Archivio Minecraft - Home</title>
+ <style>
+ @keyframes fadeIn {
+ from { opacity: 0; transform: translateY(-25px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+ @keyframes evidenziaBox {
+ 0% { transform: scale(1); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); }
+ 50% { transform: scale(1.02); box-shadow: 0 0 25px #4CAF50; border-color: #4CAF50; }
+ 100% { transform: scale(1); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); }
+ }
+ .evidenziato {
+ animation: evidenziaBox 1.2s ease-in-out;
+ }
+
+ body {
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ background-image: url('foto/Screenshot 2026-08-28 215300.png');
+ background-size: cover;
+ background-position: center;
+ background-repeat: no-repeat;
+ background-attachment: fixed;
+ color: #ffffff;
+ text-align: center;
+ padding: 40px 20px;
+ margin: 0;
+ animation: fadeIn 1s ease-out;
+ transition: background 0.3s ease, color 0.3s ease;
+ }
+
+ body.light-mode {
+ background-image: none;
+ background-color: #f0f2f5;
+ color: #333333;
+ }
+ body.light-mode .card, body.light-mode .section-box {
+ background: rgba(255, 255, 255, 0.9);
+ border: 1px solid rgba(0, 0, 0, 0.1);
+ color: #333;
+ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+ }
+ body.light-mode .card h2, body.light-mode .section-box h3 {
+ color: #2e7d32;
+ }
+ body.light-mode .card p, body.light-mode .section-box p {
+ color: #555555;
+ }
+ body.light-mode h1 {
+ color: #2e7d32;
+ text-shadow: none;
+ }
+ body.light-mode p.subtitle {
+ color: #666;
+ text-shadow: none;
+ }
+ body.light-mode .theme-selector-container, body.light-mode .user-status-container {
+ background: rgba(255, 255, 255, 0.9);
+ border: 1px solid rgba(0, 0, 0, 0.1);
+ color: #333;
+ }
+ body.light-mode .user-status-container a {
+ color: #2e7d32;
+ }
+ body.light-mode input {
+ background: #fff;
+ color: #333;
+ border: 1px solid #ccc;
+ }
+ body.light-mode .modal-content {
+ background: #ffffff;
+ color: #333;
+ border: 1px solid rgba(0, 0, 0, 0.2);
+ }
+ body.light-mode .search-suggestions {
+ background: #ffffff;
+ border: 1px solid #ccc;
+ }
+ body.light-mode .search-suggestion-item {
+ color: #333;
+ border-bottom: 1px solid #eee;
+ }
+ body.light-mode .search-suggestion-item:hover {
+ background: #e2e8f0;
+ }
+
+ .site-actions { position:absolute; top:20px; right:20px; z-index:100; }
+ .settings-open-button, .settings-close-button { border:1px solid rgba(255,255,255,.25); border-radius:9px; padding:10px 14px; background:#252525; color:#fff; font-weight:700; font-size:.95rem; cursor:pointer; }
+ .settings-open-button:hover, .settings-close-button:hover { background:#383838; }
+ .settings-overlay { position:fixed; inset:0; z-index:12000; display:none; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; background:rgba(0,0,0,.72); backdrop-filter:blur(4px); }
+ .settings-overlay[aria-hidden="false"] { display:flex; }
+ .settings-panel { position:relative; width:min(460px, calc(100vw - 32px)); max-height:min(82vh, 760px); overflow-y:auto; box-sizing:border-box; padding:20px; border-radius:14px; background:#1e1e1e; border:1px solid rgba(255,255,255,.2); text-align:left; box-shadow:0 12px 40px rgba(0,0,0,.55); }
+ .settings-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+ .settings-panel h2 { margin:0; font-size:1.2rem; color:#ffeb3b; }
+ .settings-close-button { padding:8px 12px; font-size:1.1rem; }
+ .settings-panel label { display:flex; align-items:center; gap:10px; margin:12px 0; cursor:pointer; font-size:.95rem; line-height:1.35; }
+ .settings-panel input[type="checkbox"] { accent-color:#4caf50; width:18px; height:18px; flex:0 0 auto; }
+ .settings-panel select { max-width:100%; background:#2d2d2d; color:#fff; border:1px solid #666; padding:8px 10px; border-radius:7px; }
+ .settings-divider { border:0; border-top:1px solid rgba(255,255,255,.16); margin:16px 0; }
+
+ .first-visit-guide { position:absolute; top:225px; right:20px; z-index:101; background:#fff3cd; color:#222; border:1px solid #e0b84d; border-radius:8px; padding:10px 14px; text-align:left; box-shadow:0 4px 14px #0005; font-size:.85rem; }
+ .account-guide { position:absolute; top:65px; left:20px; z-index:101; color:#222; background:#fff3cd; border:1px solid #e0b84d; border-radius:8px; padding:7px 10px; font-weight:bold; }
+ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+ .first-visit-guide button { margin-top:7px; cursor:pointer; }
+ body.light-mode .settings-panel { background:#fff; border-color:#ccc; color:#222; }
+ body.light-mode .settings-open-button, body.light-mode .settings-close-button { background:#fff; color:#222; border-color:#bbb; }
+ body.light-mode .settings-panel select { background:#fff; color:#222; border-color:#bbb; }
+ body.compact-cards .cards-grid { gap:12px; }
+ body.compact-cards .card { padding:18px; }
+ body.large-text { font-size:18px; }
+ body.high-contrast .card, body.high-contrast .section-box { border:2px solid #fff; }
+ body.high-contrast p, body.high-contrast .card p, body.high-contrast .section-box p { color:#fff; }
+
+ @media (max-width: 600px) {
+   body { padding:14px 12px 24px; background-attachment:scroll; overflow-x:hidden; }
+   .user-status-container { position:relative; inset:auto; width:fit-content; max-width:100%; box-sizing:border-box; margin:0 0 12px; overflow-wrap:anywhere; }
+   .site-actions { position:relative; inset:auto; display:flex; justify-content:flex-end; margin:0 0 12px; }
+   .settings-open-button { min-height:44px; }
+   h1 { font-size:clamp(1.7rem, 8vw, 2.2rem); margin-top:18px; overflow-wrap:anywhere; }
+   p.subtitle { font-size:1rem; }
+   .search-container { width:100%; max-width:none; }
+   .cards-grid { grid-template-columns:minmax(0, 1fr); gap:14px; padding:0; }
+   .card, .section-box, .full-width-box { min-width:0; padding:18px; box-sizing:border-box; overflow-wrap:anywhere; }
+   .card h2, .section-box h3 { font-size:1.25rem; }
+   .settings-overlay { align-items:flex-end; padding:8px 8px max(8px, env(safe-area-inset-bottom)); }
+   .settings-panel { width:100%; max-height:88vh; max-height:88dvh; padding:18px; border-radius:16px 16px 12px 12px; }
+   .first-visit-guide { position:fixed; top:auto; right:12px; bottom:12px; left:12px; }
+   .account-guide { top:62px; left:12px; max-width:calc(100vw - 48px); }
+   .modal-content { width:calc(100% - 24px); max-height:90vh; max-height:90dvh; overflow-y:auto; box-sizing:border-box; padding:22px; }
+ }
+ .user-status-container {
+ position: absolute;
+ top: 20px;
+ left: 20px;
+ right: auto;
+ background: rgba(30, 30, 30, 0.85);
+ padding: 8px 14px;
+ border-radius: 8px;
+ border: 1px solid rgba(255, 255, 255, 0.2);
+ backdrop-filter: blur(5px);
+ z-index: 100;
+ font-size: 0.9rem;
+ font-weight: bold;
+ color: #ffeb3b;
+ }
+ .user-status-container a {
+ color: #4CAF50;
+ text-decoration: underline;
+ cursor: pointer;
+ margin-left: 5px;
+ }
+
+ h1 {
+ color: #4CAF50;
+ font-size: 2.5rem;
+ margin-top: 50px;
+ margin-bottom: 10px;
+ text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+ }
+ p.subtitle {
+ font-size: 1.1rem;
+ color: #e0e0e0;
+ margin-bottom: 25px;
+ text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+ }
+
+ .search-container {
+ position: relative;
+ max-width: 450px;
+ margin: 0 auto 35px auto;
+ }
+ #searchInput {
+ width: 100%;
+ padding: 12px 18px;
+ border-radius: 10px;
+ border: 1px solid rgba(255, 255, 255, 0.3);
+ background: rgba(30, 30, 30, 0.85);
+ backdrop-filter: blur(5px);
+ color: #fff;
+ font-size: 1rem;
+ box-sizing: border-box;
+ box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+ outline: none;
+ transition: border-color 0.3s;
+ }
+ #searchInput:focus {
+ border-color: #4CAF50;
+ }
+ .search-suggestions {
+ position: absolute;
+ top: 100%;
+ left: 0;
+ right: 0;
+ background: rgba(25, 25, 25, 0.95);
+ border: 1px solid rgba(255, 255, 255, 0.2);
+ border-radius: 0 0 10px 10px;
+ z-index: 99;
+ max-height: 200px;
+ overflow-y: auto;
+ display: none;
+ text-align: left;
+ backdrop-filter: blur(8px);
+ }
+ .search-suggestion-item {
+ padding: 10px 15px;
+ cursor: pointer;
+ color: #e0e0e0;
+ font-size: 0.95rem;
+ border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+ text-decoration: none;
+ display: block;
+ }
+ .search-suggestion-item:hover {
+ background: rgba(76, 175, 80, 0.2);
+ color: #ffeb3b;
+ }
+
+ .cards-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+ gap: 25px;
+ max-width: 1100px;
+ margin: 0 auto 35px auto;
+ padding: 0 20px;
+ }
+
+ .card, .section-box {
+ background: rgba(30, 30, 30, 0.85);
+ backdrop-filter: blur(8px);
+ margin: 0;
+ padding: 30px;
+ border-radius: 16px;
+ border: 1px solid rgba(255, 255, 255, 0.1);
+ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+ transition: transform 0.3s ease, box-shadow 0.3s ease;
+ text-align: left;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ }
+ .card:hover, .section-box:hover {
+ transform: translateY(-8px);
+ box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7);
+ }
+ .card h2, .section-box h3 {
+ color: #ffeb3b;
+ margin-top: 0;
+ font-size: 1.5rem;
+ }
+ .card p, .section-box p {
+ color: #cccccc;
+ font-size: 0.95rem;
+ margin-bottom: 25px;
+ flex-grow: 1;
+ }
+
+ .full-width-box {
+ max-width: 1100px;
+ margin: 25px auto;
+ text-align: left;
+ box-sizing: border-box;
+ padding: 30px;
+ }
+
+ .btn {
+ background: linear-gradient(135deg, #4CAF50, #45a049);
+ color: white;
+ border: none;
+ padding: 12px 24px;
+ font-size: 15px;
+ font-weight: bold;
+ border-radius: 8px;
+ cursor: pointer;
+ text-decoration: none;
+ display: inline-block;
+ box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+ transition: transform 0.3s ease, box-shadow 0.3s ease;
+ margin: 5px 0 0 0;
+ text-align: center;
+ }
+ .btn:hover {
+ transform: scale(1.05);
+ box-shadow: 0 8px 20px rgba(76, 175, 80, 0.6);
+ }
+ .btn-secondary {
+ background: linear-gradient(135deg, #555, #444);
+ box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+ }
+ #versionePreferita, #inputUsername, #inputPassword {
+ padding: 10px;
+ width: 80%;
+ border-radius: 6px;
+ border: 1px solid #555;
+ background: #222;
+ color: #fff;
+ font-size: 1rem;
+ margin-bottom: 10px;
+ }
+ .banner-pubblicitario {
+ background: rgba(20, 20, 20, 0.95);
+ border: 2px dashed #ff9800;
+ max-width: 600px;
+ margin: 20px auto;
+ padding: 15px;
+ border-radius: 12px;
+ color: #ffcc80;
+ font-size: 0.9rem;
+ }
+ #modal-Benvenuto, #modal-Premium {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100vw;
+ height: 100vh;
+ background-color: rgba(0, 0, 0, 0.85);
+ backdrop-filter: blur(5px);
+ z-index: 9999;
+ display: none;
+ justify-content: center;
+ align-items: center;
+ transition: opacity 0.4s ease;
+ }
+ .modal-content {
+ background: #1e1e1e;
+ padding: 35px;
+ border-radius: 16px;
+ border: 1px solid rgba(255, 255, 255, 0.15);
+ max-width: 420px;
+ width: 90%;
+ text-align: center;
+ box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+ }
+ #sezioneAnteprimePremium {
+ display: none;
+ background: linear-gradient(135deg, rgba(255, 152, 0, 0.15), rgba(30, 30, 30, 0.9));
+ border: 2px solid #ff9800;
+ }
+
+ /* Stile ridotto per le nuove sezioni in fondo */
+ .compact-section {
+ padding: 15px 20px !important;
+ margin: 15px auto !important;
+ max-width: 800px !important;
+ }
+ .compact-section h3 {
+ font-size: 1.1rem !important;
+ margin-bottom: 5px !important;
+ }
+ .compact-section p {
+ font-size: 0.85rem !important;
+ margin-bottom: 10px !important;
+ }
+ .btn-sm {
+ padding: 6px 14px !important;
+ font-size: 12px !important;
+ border-radius: 6px !important;
+ }
+ </style>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1286695361147112" crossorigin="anonymous"></script>
+</head>
+<body>
+
+ <div class="user-status-container" id="userStatusBox"></div>
+
+ <div id="modal-Benvenuto">
+ <div class="modal-content">
+ <div id="boxFormAccesso">
+ <h3 id="titoloModal" style="color: #4CAF50; font-size: 1.8rem; margin-top:0;">Benvenuto</h3>
+ <p id="sottotitoloModal" style="color: #ccc; margin-bottom: 15px;">Scegli come accedere all'archivio:</p>
+ 
+ <input type="text" id="inputUsername" placeholder="Username...">
+ <input type="password" id="inputPassword" placeholder="Password...">
+ <br><br>
+ 
+ <div id="containerBottoniAuth">
+ <button id="btnAzioneLogin" class="btn">Accedi</button>
+ <button id="btnAzioneRegistra" class="btn" style="background: linear-gradient(135deg, #2196F3, #1976D2);">Registrati</button>
+ </div>
+ 
+ <div style="margin-top: 15px;">
+ <button id="btnOspite" class="btn btn-secondary" style="width: 100%;">Continua senza account (Ospite)</button>
+ </div>
+
+ <p id="erroreUser" style="color: #ff5252; font-size: 0.9rem; margin-top: 10px;"></p>
+ </div>
+ <div id="boxSalutoNero" style="display: none;">
+ <h1 id="testoSchermoNero" style="font-size: 2rem; margin:0;">Caricamento...</h1>
+ </div>
+ </div>
+ </div>
+
+ <!-- Modale Premium con Bottone Acquisto Disabilitato -->
+ <div id="modal-Premium" style="display: none;">
+ <div class="modal-content" style="border-color: #555;">
+ <h2 style="color: #ff9800; margin-top: 0;">💎 Sistema VIP</h2>
+ <p style="color: #bbb;">Gli acquisti e le attivazioni tramite PayPal sono temporaneamente disabilitati.</p>
+ <p style="font-size: 0.9rem; color: #888; margin-bottom: 25px;">Torneremo presto con nuove funzioni!</p>
+ <button class="btn" disabled style="width: 100%; background: #555; color: #aaa; cursor: not-allowed; box-shadow: none;">Acquista VIP (Disabilitato)</button>
+ <br><br>
+ <button id="chiudiModalPremium" style="background: transparent; border: none; color: #aaa; cursor: pointer; text-decoration: underline;">Chiudi</button>
+ </div>
+ </div>
+
+ <!-- Modale Dinamico per gli Avvisi dell'Owner -->
+ <div id="modal-AvvisoOwner" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); z-index: 10000; display: none; justify-content: center; align-items: center;">
+ <div class="modal-content" style="background: #1e1e1e; padding: 35px; border-radius: 16px; border: 2px solid #ff5252; max-width: 420px; width: 90%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.8);">
+ <h2 style="color: #ff5252; margin-top: 0;">IMPORTANTE</h2>
+ <p style="font-size: 0.85rem; color: #888; margin-bottom: 15px;">Scritto da owner</p>
+ <p id="testoMessaggioAvviso" style="color: #fff; font-size: 1.1rem; margin-bottom: 16px; word-break: break-word;"></p>
+ <div id="videoAvvisoContainer" style="margin-bottom:20px;"></div>
+ <button id="chiudiAvvisoBtn" class="btn" style="width: 100%;">OK</button>
+ </div>
+ </div>
+
+ <div class="site-actions">
+  <button type="button" class="settings-open-button" id="apriImpostazioni" aria-haspopup="dialog" aria-controls="settingsPanel">⚙️ Impostazioni</button>
+ </div>
+ <div class="settings-overlay" id="settingsOverlay" aria-hidden="true">
+  <section class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" tabindex="-1">
+   <div class="settings-header"><h2 id="settingsTitle">⚙️ Impostazioni</h2><button type="button" class="settings-close-button" id="chiudiImpostazioni" aria-label="Chiudi impostazioni">✕</button></div>
+   <div class="theme-selector-container"><label for="theme-select">Tema:</label><select id="theme-select"><option value="dark">🌙 Notte (Scuro)</option><option value="light">☀️ Giorno (Chiaro)</option></select></div>
+   <hr class="settings-divider">
+   <label><input type="checkbox" id="loginOnEntry"><span>Richiedi accesso all’ingresso ogni 10 giorni</span></label>
+   <label><input type="checkbox" id="alertsOnEntry"><span>Mostra gli avvisi e l’ultimo video all’ingresso</span></label>
+   <label><input type="checkbox" id="reduceMotion"><span>Riduci animazioni ed effetti</span></label>
+   <label><input type="checkbox" id="compactCardsSetting"><span>Mostra le schede in modo compatto</span></label>
+   <label><input type="checkbox" id="largeTextSetting"><span>Usa testo più grande</span></label>
+   <label><input type="checkbox" id="highContrastSetting"><span>Aumenta il contrasto</span></label>
+   <label><input type="checkbox" id="hideBannerSetting"><span>Nascondi il banner promozionale in home</span></label>
+  </section>
+ </div>
+ <div id="accountGuide" class="account-guide" style="display:none">⬆ Accedi o registrati qui</div>
+ <div id="firstVisitGuide" class="first-visit-guide" style="display:none">
+  <div>↓ Qui trovi le impostazioni</div>
+  <button type="button" id="dismissGuide">Ho capito</button>
+ </div>
+
+ <div class="banner-pubblicitario" id="bannerAd">
+ 📢 <b>Pubblicità:</b> Vuoi rimuovere banner come questo? <a href="#" id="apriPremiumLink" style="color: #ffeb3b; font-weight: bold;">Scopri il VIP</a>
+ </div>
+
+ <h1>SCOPRI TUTTE LE VERSIONI DI MINECRAFT</h1>
+ <p class="subtitle">Esplora le ultime novità e la storia completa delle versioni di Minecraft!</p>
+
+ <div class="search-container">
+ <input type="text" id="searchInput" placeholder="Cerca una sezione o versione...">
+ <div id="searchSuggestions" class="search-suggestions"></div>
+ </div>
+
+ <div class="section-box full-width-box" id="sezioneAnteprimePremium">
+ <h3 style="color: #ff9800; margin-top: 0;">🔥 Area Anteprime VIP (Esclusivo)</h3>
+ <p>Qui puoi vedere in anteprima assoluta le build sperimentali!</p>
+ <a href="#" class="btn btn-premium">ACCEDI ALLE ANTEPRIME</a>
+ </div>
+
+ <div class="cards-grid">
+ <div class="card searchable-card" data-keywords="anno 2026 nuove versioni recenti">
+ <h2>ANNO 2026</h2>
+ <p>Guarda le versioni e gli aggiornamenti più recenti di quest'anno.</p>
+ <a href="versioni annuali/nuove versioni.html" class="btn">NUOVE VERSIONI</a>
+ </div>
+ 
+ <div class="card searchable-card" data-keywords="tutte le versioni archivio completo">
+ <h2>TUTTE LE VERSIONI</h2>
+ <p>Un archivio completo di ogni singola versione pubblicata.</p>
+ <a href="versioni/tutte le versioni.html" class="btn">TUTTE LE VERSIONI</a>
+ </div>
+
+ <div class="card searchable-card" data-keywords="era alpha passato origini primissime build">
+ <h2>ERA ALPHA</h2>
+ <p>Tuffati nel passato e scopri le origini e le primissime build.</p>
+ <a href="versioni alpha.html" class="btn">VERSIONI ALPHA</a>
+ </div>
+
+ <div class="card searchable-card" data-keywords="consigli bug report segnalazioni supporto">
+ <h2>FEEDBACK & BUG</h2>
+ <p>Hai trovato un errore o vuoi suggerire nuove funzioni? Scrivici!</p>
+ <a href="feedback.html" class="btn" style="background: linear-gradient(135deg, #2196F3, #1976D2);">INVIA UN FEEDBACK</a>
+ </div>
+
+ <div class="card searchable-card" data-keywords="contest vip skin beta bug consigli">
+ <h2>CONTEST!</h2>
+ <p>Invia più bug/consigli che puoi (validi) e potrai vincere un vip di 3 mesi e la tua skin dentro al sito! (contest attivo per la beta)</p>
+ <button class="btn" disabled style="background: #555555 !important; color: #aaaaaa !important; cursor: not-allowed; box-shadow: none; transform: none;">inviane più che puoi sui feedback!</button>
+ </div>
+
+ <div class="card searchable-card" data-keywords="1.21.11 subversioni aggiornamenti in anticipo">
+ <h2>
+ <span style="color: rgb(65, 64, 64);">1.21.</span><span style="color: black;">11</span>
+ </h2>
+ <h3>Subversioni in arrivo!</h3>
+ <button class="btn" disabled style="background: #555555 !important; color: #aaaaaa !important; cursor: not-allowed; box-shadow: none; transform: none;">in arrivo...</button>
+ </div>
+ <div class="card searchable-card" data-keywords="consigli bug report segnalazioni supporto">
+ <h2>SCOPRI LE PRECEDENTI VERSIONI DEL SITO</h2>
+ <p>torna all'archivio delle versioni precedenti</p>
+ <a href="Wayback Machine.html" class="btn" style="background: linear-gradient(135deg, #2196F3, #1976D2);">TORNA NEL PASSATO</a>
+ </div>
+ </div>
+
+ <div class="section-box full-width-box">
+ <h3 style="margin-top: 0;">Qual è la tua versione preferita?</h3>
+ <p>Scrivila qui sotto per inviare la tua preferenza all'archivio!</p>
+ <input type="text" id="versionePreferita" placeholder="Es. 1.21.11 o 26.1">
+ <br><br>
+ <button id="inviaBtn" class="btn">Invia Preferenza</button>
+ <p id="messaggioStato" style="margin-top: 10px; font-size: 0.9rem;"></p>
+ </div>
+
+ <!-- SEZIONI COMPATTE ED ELEGANTI IN FONDO -->
+ <div class="section-box compact-section" style="text-align: center; background: rgba(30, 30, 30, 0.9);">
+ <h3 style="color: #ffeb3b;">📺 Canali YouTube</h3>
+ <p style="color: #ccc;">Iscriviti ai miei canali ufficiali per rimanere aggiornato!</p>
+ <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+ <a href="https://www.youtube.com/@Leosbrother-q" target="_blank" class="btn btn-sm" style="background: linear-gradient(135deg, #ff0000, #cc0000);">@Leosbrother-q</a>
+ <a href="https://www.youtube.com/@leosbrother2" target="_blank" class="btn btn-sm" style="background: linear-gradient(135deg, #ff0000, #cc0000);">@leosbrother2</a>
+ </div>
+ </div>
+
+ <div class="section-box compact-section" style="text-align: center; border: 1px dashed #4CAF50;">
+ <h3 style="color: #4CAF50;">🚀 Tutorial & Trucchetti</h3>
+ <p style="color: #ccc;">Nuova sezione in arrivo sul sito!</p>
+ <span class="btn btn-sm" disabled style="background: #555555 !important; color: #aaaaaa !important; cursor: not-allowed; box-shadow: none; transform: none;">In arrivo...</span>
+ </div>
+
+ <footer style="margin-top: 25px; padding: 10px; font-size: 0.75rem; color: #888; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+ <p style="margin: 0;">Questo sito non è affiliato a Mojang AB.</p>
+ </footer>
+
+ <script type="module">
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"; 
+ import { getFirestore, collection, addDoc, getDoc, doc, onSnapshot, query, orderBy, limit, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"; 
+ 
+ const firebaseConfig = { 
+ apiKey: "AIzaSyC2a2DiYisJg7-a70zd5Lv-f8C9-ZKZl00", 
+ authDomain: "minecraft-preferenze-versioni.firebaseapp.com", 
+ projectId: "minecraft-preferenze-versioni", 
+ storageBucket: "minecraft-preferenze-versioni.firebasestorage.app", 
+ messagingSenderId: "415706777166", 
+ appId: "1:415706777166:web:8c4a2094c9b923d042e51f", 
+ measurementId: "G-YCE8E74V6B" 
+ }; 
+ 
+ const app = initializeApp(firebaseConfig); 
+ const db = getFirestore(app); 
+ 
+ // Finestra delle impostazioni
+ const settingsOverlay = document.getElementById('settingsOverlay');
+ const settingsPanel = document.getElementById('settingsPanel');
+ const openSettingsButton = document.getElementById('apriImpostazioni');
+ const closeSettingsButton = document.getElementById('chiudiImpostazioni');
+ function apriImpostazioni() { settingsOverlay.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; settingsPanel.focus(); }
+ function chiudiImpostazioni() { settingsOverlay.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; openSettingsButton.focus(); }
+ openSettingsButton.addEventListener('click', apriImpostazioni);
+ closeSettingsButton.addEventListener('click', chiudiImpostazioni);
+ settingsOverlay.addEventListener('click', (event) => { if (event.target === settingsOverlay) chiudiImpostazioni(); });
+ document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && settingsOverlay.getAttribute('aria-hidden') === 'false') chiudiImpostazioni(); });
+
+ // Gestione Tema 
+ const themeSelect = document.getElementById('theme-select'); 
+ const body = document.body; 
+ 
+ const savedTheme = localStorage.getItem('theme'); 
+ if (savedTheme === 'light') { 
+ body.classList.add('light-mode'); 
+ themeSelect.value = 'light'; 
+ } else { 
+ themeSelect.value = 'dark'; 
+ body.classList.remove('light-mode'); 
+ } 
+ 
+ themeSelect.addEventListener('change', function() { 
+ if (this.value === 'light') { body.classList.add('light-mode'); localStorage.setItem('theme', 'light'); }
+ else { body.classList.remove('light-mode'); localStorage.setItem('theme', 'dark'); }
+ });
+ const preferenzeVisive = [
+   ['compactCardsSetting', 'minecraft_compact_cards', 'compact-cards'],
+   ['largeTextSetting', 'minecraft_large_text', 'large-text'],
+   ['highContrastSetting', 'minecraft_high_contrast', 'high-contrast'],
+   ['hideBannerSetting', 'minecraft_hide_home_banner', null]
+ ];
+ for (const [id, key, className] of preferenzeVisive) {
+   const control = document.getElementById(id);
+   control.checked = localStorage.getItem(key) === 'true';
+   if (id === 'hideBannerSetting') document.getElementById('bannerAd').style.display = control.checked ? 'none' : '';
+   else if (control.checked) body.classList.add(className);
+   control.addEventListener('change', () => {
+     localStorage.setItem(key, String(control.checked));
+     if (id === 'hideBannerSetting') document.getElementById('bannerAd').style.display = control.checked ? 'none' : '';
+     else body.classList.toggle(className, control.checked);
+   });
+ }
+ 
+ // Configurazione Barra di Ricerca e Suggerimenti con Reindirizzamento File 
+ const searchInput = document.getElementById('searchInput'); 
+ const searchSuggestions = document.getElementById('searchSuggestions'); 
+ const searchableCards = document.querySelectorAll('.searchable-card'); 
+ 
+ const pagineArchivio = [ 
+ { titolo: "Nuove Versioni 2026", keywords: "anno 2026 nuove versioni recenti", link: "versioni annuali/nuove versioni.html" }, 
+ { titolo: "Tutte le Versioni", keywords: "tutte le versioni archivio completo", link: "versioni/tutte le versioni.html" }, 
+ { titolo: "Subversioni", keywords: "1.21.11 subversioni aggiornamenti in anticipo", link: "versioni/subversioni.html" }, 
+ { titolo: "Versioni Alpha", keywords: "era alpha passato origini primissime build", link: "versioni alpha.html" }, 
+ { titolo: "Feedback & Bug", keywords: "consigli bug report segnalazioni supporto", link: "feedback.html" }, 
+ { titolo: "Contest", keywords: "contest vip skin beta bug consigli", link: "feedback.html" }, 
+ { titolo: "1.21", keywords: "scopri la 1.21 tricky trials", link: "versioni/1.21.html" }, 
+ { titolo: "1.20", keywords: "scopri la 1.20 Trails & Tales", link: "versioni/1.20.html" }, 
+ { titolo: "Trails & Tales", keywords: "scopri la 1.20 Trails & Tales", link: "versioni/1.20.html" }, 
+ { titolo: "1.19", keywords: "scopri la 1.19 The Wild Update", link: "versioni/1.19.html" }, 
+ { titolo: "The Wild Update", keywords: "scopri la 1.19 The Wild Update", link: "versioni/1.19.html" }, 
+ ]; 
+ 
+ searchInput.addEventListener('input', (e) => { 
+ const queryVal = e.target.value.toLowerCase().trim(); 
+ searchSuggestions.innerHTML = ''; 
+ 
+ if (queryVal === '') { 
+ searchSuggestions.style.display = 'none'; 
+ searchableCards.forEach(card => card.style.display = 'flex'); 
+ return; 
+ } 
+ 
+ searchableCards.forEach(card => { 
+ const titolo = card.querySelector('h2').innerText.toLowerCase(); 
+ const desc = card.querySelector('p') ? card.querySelector('p').innerText.toLowerCase() : ""; 
+ const keywords = card.getAttribute('data-keywords') ? card.getAttribute('data-keywords').toLowerCase() : ""; 
+ 
+ if (titolo.includes(queryVal) || desc.includes(queryVal) || keywords.includes(queryVal)) { 
+ card.style.display = 'flex'; 
+ } else { 
+ card.style.display = 'none'; 
+ } 
+ }); 
+ 
+ const consigliati = pagineArchivio.filter(item =>  
+ item.titolo.toLowerCase().includes(queryVal) ||  
+ item.keywords.toLowerCase().includes(queryVal) 
+ ); 
+ 
+ if (consigliati.length > 0) { 
+ searchSuggestions.style.display = 'block'; 
+ consigliati.forEach(item => { 
+ const linkElement = document.createElement('a'); 
+ linkElement.className = 'search-suggestion-item'; 
+ linkElement.href = item.link; 
+ linkElement.innerHTML = `<b>${item.titolo}</b> - <span style="font-size:0.85rem; color:#aaa;">Vai al file</span>`; 
+ searchSuggestions.appendChild(linkElement); 
+ }); 
+ } else { 
+ searchSuggestions.style.display = 'none'; 
+ } 
+ }); 
+ 
+ document.addEventListener('click', (e) => { 
+ if (!searchInput.contains(e.target) && !searchSuggestions.contains(e.target)) { 
+ searchSuggestions.style.display = 'none'; 
+ } 
+ }); 
+ 
+ // Autenticazione e Modale 
+ const modalBenvenuto = document.getElementById('modal-Benvenuto'); 
+ const boxFormAccesso = document.getElementById('boxFormAccesso'); 
+ const boxSalutoNero = document.getElementById('boxSalutoNero'); 
+ const testoSchermoNero = document.getElementById('testoSchermoNero'); 
+ const userStatusBox = document.getElementById('userStatusBox'); 
+ 
+ const DIECI_GIORNI_MS = 10 * 24 * 60 * 60 * 1000;
+ const loginOnEntry = document.getElementById('loginOnEntry');
+ const alertsOnEntry = document.getElementById('alertsOnEntry');
+ const reduceMotion = document.getElementById('reduceMotion');
+ reduceMotion.checked = localStorage.getItem('minecraft_reduce_motion') === 'true';
+ if (reduceMotion.checked) document.body.classList.add('reduce-motion');
+ 
+ loginOnEntry.checked = localStorage.getItem('minecraft_login_on_entry') === 'true';
+ alertsOnEntry.checked = localStorage.getItem('minecraft_alerts_on_entry') === 'true';
+ function chiediRicaricaPerImpostazione(checkbox, chiave) {
+   const valoreNuovo = checkbox.checked;
+   if (confirm('Impostazione salvata. Ricarica la pagina per applicare le modifiche?')) { localStorage.setItem(chiave, String(valoreNuovo)); location.reload(); }
+   else checkbox.checked = !valoreNuovo;
+ }
+ loginOnEntry.addEventListener('change', () => chiediRicaricaPerImpostazione(loginOnEntry, 'minecraft_login_on_entry'));
+ alertsOnEntry.addEventListener('change', () => chiediRicaricaPerImpostazione(alertsOnEntry, 'minecraft_alerts_on_entry'));
+ reduceMotion.addEventListener('change', () => chiediRicaricaPerImpostazione(reduceMotion, 'minecraft_reduce_motion'));
+ const guide = document.getElementById('firstVisitGuide');
+ if (!localStorage.getItem('minecraft_entry_guide_seen')) { guide.style.display='block'; accountGuide.style.display='block'; }
+ document.getElementById('dismissGuide').addEventListener('click', () => { guide.style.display='none'; accountGuide.style.display='none'; localStorage.setItem('minecraft_entry_guide_seen','true'); });
+ const savedUser = localStorage.getItem('minecraft_username');
+ const savedTimestamp = localStorage.getItem('minecraft_login_time');
+ const isGuest = localStorage.getItem('minecraft_guest') === 'true';
+ let bisognaMostrareModale = false;
+ const sessionExpired = Boolean(savedUser || isGuest) && (!savedTimestamp || Date.now() - parseInt(savedTimestamp,10) >= DIECI_GIORNI_MS);
+ if (localStorage.getItem('minecraft_login_expired_requires_account') === 'true') document.getElementById('btnOspite').style.display = 'none';
+ if (loginOnEntry.checked) {
+   if (sessionExpired) {
+     localStorage.removeItem('minecraft_username'); localStorage.removeItem('minecraft_login_time'); localStorage.removeItem('minecraft_guest');
+     localStorage.setItem('minecraft_login_expired_requires_account', 'true');
+     document.getElementById('btnOspite').style.display = 'none';
+     bisognaMostrareModale = true;
+   } else if (!savedUser && !isGuest) bisognaMostrareModale = true;
+ }
+
+ function aggiornaBarraStato() {
+ const currentU = localStorage.getItem('minecraft_username');
+ const guestActive = localStorage.getItem('minecraft_guest') === 'true';
+ if (currentU) {
+   userStatusBox.innerHTML = `👤 ${currentU.toUpperCase()} <a id="logoutLink" style="font-size:0.8rem; color:#aaa; margin-left:8px; cursor:pointer;">Esci</a>`;
+   document.getElementById('logoutLink').addEventListener('click', () => { localStorage.removeItem('minecraft_username'); localStorage.removeItem('minecraft_login_time'); location.reload(); });
+ } else if (guestActive) {
+   userStatusBox.innerHTML = `🛡️ Modalità Ospite <a id="apriRegistrazioneDaBarra">Accedi / Registrati</a>`;
+   document.getElementById('apriRegistrazioneDaBarra').addEventListener('click', apriModale);
+ } else {
+   userStatusBox.innerHTML = `👤 <a id="apriRegistrazioneDaBarra">Accedi / Registrati</a>`;
+   document.getElementById('apriRegistrazioneDaBarra').addEventListener('click', apriModale);
+ }
+ }
+
+ function apriModale() { 
+ if (boxFormAccesso) boxFormAccesso.style.display = 'block'; 
+ if (boxSalutoNero) boxSalutoNero.style.display = 'none'; 
+ if (modalBenvenuto) { 
+ modalBenvenuto.style.opacity = '1'; 
+ modalBenvenuto.style.display = 'flex'; 
+ } 
+ } 
+ 
+ if (bisognaMostrareModale) { 
+ apriModale(); 
+ } else { 
+ aggiornaBarraStato(); 
+ if (savedUser) { 
+ verificaStatoUtente(savedUser); 
+ } 
+ } 
+ 
+ async function verificaStatoUtente(username) { 
+ if (!username) return; 
+ const userKey = username.toLowerCase(); 
+ 
+ try { 
+ const banRef = doc(db, "banned", userKey); 
+ const banSnap = await getDoc(banRef); 
+ if (banSnap.exists()) { 
+ const infoBan = banSnap.data(); 
+ if (infoBan.tipo === "permanente") { 
+ document.body.innerHTML = `<div style="background:#121212; color:#ff5252; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; font-family:sans-serif;"><h1>SEI STATO BANNATO</h1><p>Non puoi accedere a questo archivio.</p></div>`; 
+ return; 
+ } 
+ } 
+ 
+ const premiumRef = doc(db, "premium", userKey); 
+ const premiumSnap = await getDoc(premiumRef); 
+ if (premiumSnap.exists() && premiumSnap.data().attivo) { 
+ const banner = document.getElementById('bannerAd'); 
+ if(banner) banner.style.display = 'none'; 
+ const sezioneAnteprima = document.getElementById('sezioneAnteprimePremium'); 
+ if(sezioneAnteprima) sezioneAnteprima.style.display = 'block'; 
+ } 
+ } catch(e) { 
+ console.error("Errore verifica utente:", e); 
+ } 
+ } 
+ 
+ const errP = document.getElementById('erroreUser'); 
+ 
+ document.getElementById('btnAzioneLogin').addEventListener('click', async () => { 
+ const u = document.getElementById('inputUsername').value.trim(); 
+ const p = document.getElementById('inputPassword').value.trim(); 
+ 
+ if (!u || !p) { 
+ errP.innerText = "Inserisci username e password!"; 
+ return; 
+ } 
+ 
+ const userKey = u.toLowerCase(); 
+ try { 
+ const userRef = doc(db, "utenti_registrati", userKey); 
+ const userSnap = await getDoc(userRef); 
+ 
+ if (!userSnap.exists()) { 
+ errP.innerText = "Questo account non esiste."; 
+ return; 
+ } 
+ 
+ if (userSnap.data().password !== p) { 
+ errP.innerText = "Password errata!"; 
+ return; 
+ } 
+ 
+ await setDoc(doc(db, "utenti", userKey), { 
+ username: u, 
+ email: userSnap.data().email || "-", 
+ dataRegistrazione: userSnap.data().dataCreazione || new Date().toLocaleString() 
+ }, { merge: true }); 
+ 
+ completaAccesso(u); 
+ } catch (e) { 
+ errP.innerText = "Errore di connessione."; 
+ } 
+ }); 
+ 
+ document.getElementById('btnAzioneRegistra').addEventListener('click', async () => { 
+ const u = document.getElementById('inputUsername').value.trim(); 
+ const p = document.getElementById('inputPassword').value.trim(); 
+ 
+ if (!u || !p) { 
+ errP.innerText = "Inserisci username e password!"; 
+ return; 
+ } 
+ 
+ const userKey = u.toLowerCase(); 
+ try { 
+ const userRef = doc(db, "utenti_registrati", userKey); 
+ const userSnap = await getDoc(userRef); 
+ 
+ if (userSnap.exists()) { 
+ errP.innerText = "Username già esistente!"; 
+ return; 
+ } 
+ 
+ const dataCorrente = new Date().toLocaleString(); 
+ 
+ await setDoc(userRef, { 
+ username: u, 
+ password: p, 
+ dataCreazione: dataCorrente 
+ }); 
+ 
+ await setDoc(doc(db, "utenti", userKey), { 
+ username: u, 
+ email: "-", 
+ dataRegistrazione: dataCorrente 
+ }); 
+ 
+ completaAccesso(u); 
+ } catch (e) { 
+ errP.innerText = "Errore durante la registrazione."; 
+ } 
+ }); 
+ 
+ document.getElementById('btnOspite').addEventListener('click', () => {
+ if (localStorage.getItem('minecraft_login_expired_requires_account') === 'true') return; 
+ localStorage.setItem('minecraft_guest', 'true'); 
+ localStorage.setItem('minecraft_login_time', new Date().getTime().toString()); 
+ localStorage.removeItem('minecraft_username'); 
+ 
+ boxFormAccesso.style.display = 'none'; 
+ boxSalutoNero.style.display = 'block'; 
+ testoSchermoNero.innerText = "MODALITÀ OSPITE"; 
+ 
+ setTimeout(() => { 
+ modalBenvenuto.style.opacity = '0'; 
+ setTimeout(() => { 
+ modalBenvenuto.style.display = 'none'; 
+ aggiornaBarraStato(); 
+ }, 400); 
+ }, 1200); 
+ }); 
+ 
+ function completaAccesso(username) {
+ localStorage.removeItem('minecraft_login_expired_requires_account'); 
+ localStorage.setItem('minecraft_username', username); 
+ localStorage.setItem('minecraft_login_time', new Date().getTime().toString()); 
+ localStorage.removeItem('minecraft_guest'); 
+ 
+ boxFormAccesso.style.display = 'none'; 
+ boxSalutoNero.style.display = 'block'; 
+ testoSchermoNero.innerText = `BENVENUTO, ${username.toUpperCase()}!`; 
+ 
+ setTimeout(() => { 
+ modalBenvenuto.style.opacity = '0'; 
+ setTimeout(() => { 
+ modalBenvenuto.style.display = 'none'; 
+ aggiornaBarraStato(); 
+ verificaStatoUtente(username); 
+ }, 400); 
+ }, 1500); 
+ } 
+ 
+ const modalPremium = document.getElementById('modal-Premium'); 
+ document.getElementById('apriPremiumLink').addEventListener('click', (e) => { 
+ e.preventDefault(); 
+ modalPremium.style.display = 'flex'; 
+ }); 
+ document.getElementById('chiudiModalPremium').addEventListener('click', () => { 
+ modalPremium.style.display = 'none'; 
+ }); 
+ 
+ // Invio Preferenza versione 
+ document.getElementById('inviaBtn').addEventListener('click', async () => { 
+ const testoVersione = document.getElementById('versionePreferita').value.trim(); 
+ const stato = document.getElementById('messaggioStato'); 
+ const currentUser = localStorage.getItem('minecraft_username') || "Ospite"; 
+ 
+ if (testoVersione === "") { 
+ stato.style.color = "#ff5252"; 
+ stato.innerText = "Inserisci una versione!"; 
+ return; 
+ } 
+ 
+ try { 
+ await addDoc(collection(db, "preferenze"), { 
+ username: currentUser, 
+ versione: testoVersione, 
+ data: new Date().toLocaleString() 
+ }); 
+ stato.style.color = "#4CAF50"; 
+ stato.innerText = "Preferenza inviata con successo!"; 
+ document.getElementById('versionePreferita').value = ""; 
+ } catch (error) { 
+ console.error("Errore invio preferenza:", error); 
+ stato.style.color = "#ff5252"; 
+ stato.innerText = "Errore durante l'invio."; 
+ } 
+ }); 
+ 
+ // Controllo in tempo reale per gli avvisi pop-up inviati dall'owner 
+ function mostraVideoUltimoAvviso(data) {
+   const area = document.getElementById('videoAvvisoContainer'); area.replaceChildren();
+   const videoUrl = data.videoUrl || data.urlVideo || data.video || data.linkVideo || data.youtubeUrl;
+   if (typeof videoUrl !== 'string' || !videoUrl.trim()) return;
+   let url; try { url = new URL(videoUrl.trim()); } catch { return; }
+   if (url.protocol !== 'https:') return;
+   const videoId = url.hostname.includes('youtu.be') ? url.pathname.slice(1) : (url.hostname.includes('youtube.com') ? (url.searchParams.get('v') || url.pathname.split('/').filter(Boolean).pop()) : null);
+   if (videoId && /^[A-Za-z0-9_-]{6,}$/.test(videoId)) {
+     const frame = document.createElement('iframe'); frame.src='https://www.youtube-nocookie.com/embed/'+videoId; frame.title='Ultimo video'; frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'; frame.allowFullscreen=true; frame.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:8px'; area.appendChild(frame);
+   } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url.pathname+url.search)) {
+     const player=document.createElement('video'); player.src=url.href; player.controls=true; player.style.cssText='width:100%;max-height:300px;border-radius:8px'; area.appendChild(player);
+   }
+ }
+ onSnapshot(query(collection(db, "avvisi"), orderBy("timestamp", "desc"), limit(1)), (snapshot) => { 
+ snapshot.forEach((doc) => { 
+ const data = doc.data(); 
+ const currentNick = (localStorage.getItem('minecraft_username') || "ospite").toLowerCase(); 
+ const dest = (data.destinatario || "").toLowerCase(); 
+ 
+ if (alertsOnEntry.checked && (dest === "tutti" || dest === currentNick)) { 
+ const ultimoAvvisoVisto = localStorage.getItem('ultimo_avviso_visto'); 
+ if (alertsOnEntry.checked) { 
+ document.getElementById('testoMessaggioAvviso').innerText = data.messaggio || data.titolo || 'Nuovo video pubblicato';
+ mostraVideoUltimoAvviso(data); 
+ document.getElementById('modal-AvvisoOwner').style.display = 'flex'; 
+ localStorage.setItem('ultimo_avviso_visto', doc.id); 
+ } 
+ } 
+ }); 
+ }); 
+ 
+ document.getElementById('chiudiAvvisoBtn').addEventListener('click', () => { 
+ document.getElementById('modal-AvvisoOwner').style.display = 'none'; 
+ }); 
+ </script>
+</body>
+</html>
